@@ -1,11 +1,42 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Shield, CheckCircle, Send } from 'lucide-react';
+import { useState } from 'react';
+import { Shield, CheckCircle, Send, Loader2 } from 'lucide-react';
 
 export default function LeadGenForm() {
+    const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+    const [formData, setFormData] = useState({
+        name: '',
+        email: '',
+        phone: '',
+        message: ''
+    });
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setStatus('loading');
+
+        try {
+            const res = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData),
+            });
+
+            if (res.ok) {
+                setStatus('success');
+                setFormData({ name: '', email: '', phone: '', message: '' });
+            } else {
+                setStatus('error');
+            }
+        } catch (err) {
+            setStatus('error');
+        }
+    };
+
     return (
-        <section className="relative py-20 overflow-hidden">
+        <section id="contact-form" className="relative py-20 overflow-hidden">
             {/* Background with Gradient */}
             <div className="absolute inset-0 bg-gradient-to-br from-[#061037] via-[#0A1A4A] to-[#061037]" />
 
@@ -61,39 +92,100 @@ export default function LeadGenForm() {
                             <Shield className="w-8 h-8 text-accent" />
                             <h3 className="text-2xl font-bold text-white">Get Legal Protection</h3>
                         </div>
-                        <p className="text-gray-300 text-sm mb-8">
-                            Fill in your details and an advisor will contact you shortly.
-                        </p>
 
-                        <form className="space-y-4">
-                            <div className="space-y-1">
-                                <label className="text-xs font-bold text-gray-400 uppercase">Full Name</label>
-                                <input type="text" className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="John Doe" />
-                            </div>
+                        {status === 'success' ? (
+                            <motion.div
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                className="text-center py-12 space-y-4"
+                            >
+                                <CheckCircle className="w-16 h-16 text-accent mx-auto" />
+                                <h4 className="text-2xl font-bold text-white">Message Sent!</h4>
+                                <p className="text-gray-300">An advisor will contact you shortly.</p>
+                                <button
+                                    onClick={() => setStatus('idle')}
+                                    className="text-accent font-bold hover:underline"
+                                >
+                                    Send another message
+                                </button>
+                            </motion.div>
+                        ) : (
+                            <>
+                                <p className="text-gray-300 text-sm mb-8">
+                                    Fill in your details and an advisor will contact you shortly.
+                                </p>
 
-                            <div className="grid grid-cols-2 gap-4">
-                                <div className="space-y-1">
-                                    <label className="text-xs font-bold text-gray-400 uppercase">Email</label>
-                                    <input type="email" className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="john@example.com" />
-                                </div>
-                                <div className="space-y-1">
-                                    <label className="text-xs font-bold text-gray-400 uppercase">Phone</label>
-                                    <input type="tel" className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="082 123 4567" />
-                                </div>
-                            </div>
+                                <form onSubmit={handleSubmit} className="space-y-4">
+                                    <div className="space-y-1">
+                                        <label className="text-xs font-bold text-gray-400 uppercase">Full Name</label>
+                                        <input
+                                            required
+                                            type="text"
+                                            value={formData.name}
+                                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                                            className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors"
+                                            placeholder="John Doe"
+                                        />
+                                    </div>
 
-                            <div className="space-y-1">
-                                <label className="text-xs font-bold text-gray-400 uppercase">How can we help?</label>
-                                <textarea className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" rows={3} placeholder="I need help with..." />
-                            </div>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div className="space-y-1">
+                                            <label className="text-xs font-bold text-gray-400 uppercase">Email</label>
+                                            <input
+                                                required
+                                                type="email"
+                                                value={formData.email}
+                                                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                                                className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors"
+                                                placeholder="john@example.com"
+                                            />
+                                        </div>
+                                        <div className="space-y-1">
+                                            <label className="text-xs font-bold text-gray-400 uppercase">Phone</label>
+                                            <input
+                                                type="tel"
+                                                value={formData.phone}
+                                                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                                                className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors"
+                                                placeholder="082 123 4567"
+                                            />
+                                        </div>
+                                    </div>
 
-                            <button type="button" className="w-full bg-accent hover:bg-yellow-500 text-primary font-bold py-4 rounded-lg shadow-lg hover:shadow-accent/20 transition-all duration-300 flex items-center justify-center gap-2 mt-4">
-                                Get Covered Now <Send className="w-4 h-4" />
-                            </button>
-                        </form>
+                                    <div className="space-y-1">
+                                        <label className="text-xs font-bold text-gray-400 uppercase">How can we help?</label>
+                                        <textarea
+                                            required
+                                            value={formData.message}
+                                            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                                            className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors"
+                                            rows={3}
+                                            placeholder="I need help with..."
+                                        />
+                                    </div>
+
+                                    {status === 'error' && (
+                                        <p className="text-red-400 text-sm">Oops! Something went wrong. Please try again.</p>
+                                    )}
+
+                                    <button
+                                        disabled={status === 'loading'}
+                                        type="submit"
+                                        className="w-full bg-accent hover:bg-yellow-500 disabled:bg-gray-600 text-primary font-bold py-4 rounded-lg shadow-lg hover:shadow-accent/20 transition-all duration-300 flex items-center justify-center gap-2 mt-4"
+                                    >
+                                        {status === 'loading' ? (
+                                            <><Loader2 className="w-4 h-4 animate-spin" /> Sending...</>
+                                        ) : (
+                                            <>Get Covered Now <Send className="w-4 h-4" /></>
+                                        )}
+                                    </button>
+                                </form>
+                            </>
+                        )}
                     </motion.div>
                 </div>
             </div>
         </section>
     );
 }
+
