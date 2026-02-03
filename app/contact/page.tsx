@@ -1,9 +1,44 @@
 'use client';
 
-import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import { useState } from 'react';
+import { Mail, Phone, MapPin, Send, Loader2, CheckCircle } from 'lucide-react';
 import PageHero from '@/components/ui/PageHero';
+import { motion } from 'framer-motion';
 
 export default function ContactPage() {
+    const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+    const [formData, setFormData] = useState({
+        name: '',
+        email: '',
+        subject: 'general',
+        message: ''
+    });
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setStatus('loading');
+
+        try {
+            const res = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    ...formData,
+                    message: `[Subject: ${formData.subject}] \n\n${formData.message}`
+                }),
+            });
+
+            if (res.ok) {
+                setStatus('success');
+                setFormData({ name: '', email: '', subject: 'general', message: '' });
+            } else {
+                setStatus('error');
+            }
+        } catch (err) {
+            setStatus('error');
+        }
+    };
+
     return (
         <div className="pb-20">
             <PageHero
@@ -62,37 +97,96 @@ export default function ContactPage() {
 
                     {/* Contact Form */}
                     <div className="bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur-sm">
-                        <form className="space-y-6">
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div className="space-y-2">
-                                    <label htmlFor="name" className="text-sm font-bold text-gray-300 uppercase tracking-wide">Name</label>
-                                    <input type="text" id="name" className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="John Doe" />
+                        {status === 'success' ? (
+                            <motion.div
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                className="text-center py-12 space-y-4"
+                            >
+                                <CheckCircle className="w-16 h-16 text-accent mx-auto" />
+                                <h4 className="text-2xl font-bold text-white">Message Sent!</h4>
+                                <p className="text-gray-300">We will respond to your inquiry within 24 hours.</p>
+                                <button
+                                    onClick={() => setStatus('idle')}
+                                    className="text-accent font-bold hover:underline"
+                                >
+                                    Send another message
+                                </button>
+                            </motion.div>
+                        ) : (
+                            <form onSubmit={handleSubmit} className="space-y-6">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div className="space-y-2">
+                                        <label htmlFor="name" className="text-sm font-bold text-gray-300 uppercase tracking-wide">Name</label>
+                                        <input
+                                            required
+                                            type="text"
+                                            id="name"
+                                            value={formData.name}
+                                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                                            className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors"
+                                            placeholder="John Doe"
+                                        />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <label htmlFor="email" className="text-sm font-bold text-gray-300 uppercase tracking-wide">Email</label>
+                                        <input
+                                            required
+                                            type="email"
+                                            id="email"
+                                            value={formData.email}
+                                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                                            className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors"
+                                            placeholder="john@example.com"
+                                        />
+                                    </div>
                                 </div>
+
                                 <div className="space-y-2">
-                                    <label htmlFor="email" className="text-sm font-bold text-gray-300 uppercase tracking-wide">Email</label>
-                                    <input type="email" id="email" className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="john@example.com" />
+                                    <label htmlFor="subject" className="text-sm font-bold text-gray-300 uppercase tracking-wide">Subject</label>
+                                    <select
+                                        id="subject"
+                                        value={formData.subject}
+                                        onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                                        className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors"
+                                    >
+                                        <option value="general">General Inquiry</option>
+                                        <option value="consultation">Request Consultation</option>
+                                        <option value="consumer">Consumer Matter</option>
+                                        <option value="mva">MVA Claim</option>
+                                    </select>
                                 </div>
-                            </div>
 
-                            <div className="space-y-2">
-                                <label htmlFor="subject" className="text-sm font-bold text-gray-300 uppercase tracking-wide">Subject</label>
-                                <select id="subject" className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors">
-                                    <option value="general">General Inquiry</option>
-                                    <option value="consultation">Request Consultation</option>
-                                    <option value="consumer">Consumer Matter</option>
-                                    <option value="mva">MVA Claim</option>
-                                </select>
-                            </div>
+                                <div className="space-y-2">
+                                    <label htmlFor="message" className="text-sm font-bold text-gray-300 uppercase tracking-wide">Message</label>
+                                    <textarea
+                                        required
+                                        id="message"
+                                        rows={5}
+                                        value={formData.message}
+                                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                                        className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors"
+                                        placeholder="How can we help you?"
+                                    />
+                                </div>
 
-                            <div className="space-y-2">
-                                <label htmlFor="message" className="text-sm font-bold text-gray-300 uppercase tracking-wide">Message</label>
-                                <textarea id="message" rows={5} className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="How can we help you?"></textarea>
-                            </div>
+                                {status === 'error' && (
+                                    <p className="text-red-400 text-sm">Oops! Something went wrong. Please try again.</p>
+                                )}
 
-                            <button type="button" className="w-full bg-gradient-to-r from-accent to-yellow-600 text-white font-bold py-4 rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.3)] transition-all duration-300 uppercase tracking-wide flex items-center justify-center gap-2">
-                                Send Message <Send className="w-5 h-5" />
-                            </button>
-                        </form>
+                                <button
+                                    disabled={status === 'loading'}
+                                    type="submit"
+                                    className="w-full bg-gradient-to-r from-accent to-yellow-600 disabled:from-gray-600 disabled:to-gray-700 text-white font-bold py-4 rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.3)] transition-all duration-300 uppercase tracking-wide flex items-center justify-center gap-2"
+                                >
+                                    {status === 'loading' ? (
+                                        <><Loader2 className="w-5 h-5 animate-spin" /> Sending...</>
+                                    ) : (
+                                        <>Send Message <Send className="w-5 h-5" /></>
+                                    )}
+                                </button>
+                            </form>
+                        )}
                     </div>
                 </div>
 
