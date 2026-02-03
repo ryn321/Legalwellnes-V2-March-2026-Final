@@ -1,7 +1,7 @@
 import { Resend } from 'resend';
 import { NextResponse } from 'next/server';
 
-const resend = new Resend(process.env.Resend_API);
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(req: Request) {
     try {
@@ -38,6 +38,7 @@ export async function POST(req: Request) {
             return NextResponse.json({ error }, { status: 400 });
         }
 
+        console.log('Resend Success Data:', data);
         return NextResponse.json({ message: 'Email sent successfully', data });
     } catch (err) {
         console.error('Submission Error:', err);
