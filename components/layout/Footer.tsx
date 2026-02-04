@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 
 const Footer = () => {
     const currentYear = new Date().getFullYear();
@@ -8,7 +9,15 @@ const Footer = () => {
             <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
                 {/* Brand */}
                 <div className="space-y-4">
-                    <h2 className="text-2xl font-bold text-white">LEGAL <span className="text-accent">WELLNESS</span></h2>
+                    <Link href="/" className="inline-block">
+                        <Image
+                            src="/assets/Legalwellness logo.png"
+                            alt="Legal Wellness Logo"
+                            width={172}
+                            height={32}
+                            className="h-8 w-auto object-contain"
+                        />
+                    </Link>
                     <p className="text-sm leading-relaxed">
                         Dignity, Integrity, and Excellence in every case we handle. We are committed to your legal wellness.
                     </p>

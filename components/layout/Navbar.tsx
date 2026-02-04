@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Scale, Menu, X } from 'lucide-react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Navbar = () => {
@@ -23,13 +24,15 @@ const Navbar = () => {
         <nav className="fixed top-0 left-0 right-0 z-50 bg-primary/80 backdrop-blur-md border-b border-white/10">
             <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
                 {/* Logo */}
-                <Link href="/" className="flex items-center gap-2 group z-50">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-accent to-yellow-600 flex items-center justify-center text-white font-bold text-xl group-hover:scale-105 transition-transform duration-300">
-                        <Scale className="w-6 h-6" />
-                    </div>
-                    <span className="text-xl font-bold text-white tracking-wide">
-                        LEGAL <span className="text-accent">WELLNESS</span>
-                    </span>
+                <Link href="/" className="flex items-center group z-50">
+                    <Image
+                        src="/assets/Legalwellness logo.png"
+                        alt="Legal Wellness Logo"
+                        width={216}
+                        height={40}
+                        className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                        priority
+                    />
                 </Link>
 
                 {/* Desktop Nav */}
