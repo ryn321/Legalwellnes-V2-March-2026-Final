@@ -1,9 +1,6 @@
-import type { NextConfig } from "next";
-
-const isGithubActions = process.env.GITHUB_ACTIONS === 'true';
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  output: isGithubActions ? 'export' : undefined,
   images: {
     unoptimized: true,
   },
