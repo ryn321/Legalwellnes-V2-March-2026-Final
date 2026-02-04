@@ -34,7 +34,7 @@ export default function ContactPage() {
             } else {
                 setStatus('error');
             }
-        } catch (err) {
+        } catch {
             setStatus('error');
         }
     };

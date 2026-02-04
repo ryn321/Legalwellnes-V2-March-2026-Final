@@ -30,7 +30,7 @@ export default function LeadGenForm() {
             } else {
                 setStatus('error');
             }
-        } catch (err) {
+        } catch {
             setStatus('error');
         }
     };
