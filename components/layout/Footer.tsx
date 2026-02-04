@@ -11,7 +11,7 @@ const Footer = () => {
                 <div className="space-y-4">
                     <Link href="/" className="inline-block">
                         <Image
-                            src="/assets/Legalwellness logo.png"
+                            src="/assets/legalwellness-logo.png"
                             alt="Legal Wellness Logo"
                             width={172}
                             height={32}

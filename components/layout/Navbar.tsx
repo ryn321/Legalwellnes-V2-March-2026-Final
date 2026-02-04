@@ -26,7 +26,7 @@ const Navbar = () => {
                 {/* Logo */}
                 <Link href="/" className="flex items-center group z-50">
                     <Image
-                        src="/assets/Legalwellness logo.png"
+                        src="/assets/legalwellness-logo.png"
                         alt="Legal Wellness Logo"
                         width={216}
                         height={40}
