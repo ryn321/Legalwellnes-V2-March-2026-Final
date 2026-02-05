@@ -1,5 +1,6 @@
 import { Resend } from 'resend';
 import { NextResponse } from 'next/server';
+import { getLeadGenEmailHtml, getClientConfirmationEmailHtml } from '@/lib/email-templates';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -14,32 +15,41 @@ export async function POST(req: Request) {
             );
         }
 
-        const { data, error } = await resend.emails.send({
+        // Send internal notification email
+        const businessEmailPromise = resend.emails.send({
             from: 'Legal Wellness <onboarding@resend.dev>',
             to: ['web@bornmanmarlow.co.za'],
             subject: `New Lead: ${name}`,
             replyTo: email,
-            html: `
-        <div style="font-family: sans-serif; padding: 20px; color: #333;">
-          <h2 style="color: #061037;">New Lead from Legal Wellness</h2>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Phone:</strong> ${phone || 'Not provided'}</p>
-          <div style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px;">
-            <p><strong>Message:</strong></p>
-            <p style="white-space: pre-wrap;">${message}</p>
-          </div>
-        </div>
-      `,
+            html: getLeadGenEmailHtml(name, email, phone, message),
         });
 
-        if (error) {
-            console.error('Resend Error:', error);
-            return NextResponse.json({ error }, { status: 400 });
+        // Send client confirmation email
+        const clientEmailPromise = resend.emails.send({
+            from: 'Legal Wellness <onboarding@resend.dev>',
+            to: [email],
+            subject: `Thank You for Contacting Legal Wellness`,
+            html: getClientConfirmationEmailHtml(name),
+        });
+
+        const [businessResult, clientResult] = await Promise.all([
+            businessEmailPromise,
+            clientEmailPromise
+        ]);
+
+        if (businessResult.error) {
+            console.error('Resend Business Email Error:', businessResult.error);
+            return NextResponse.json({ error: businessResult.error }, { status: 400 });
         }
 
-        console.log('Resend Success Data:', data);
-        return NextResponse.json({ message: 'Email sent successfully', data });
+        if (clientResult.error) {
+            console.warn('Resend Client Email Warning (Internal notification still sent):', clientResult.error);
+            // We don't necessarily want to fail the whole request if the client email fails, 
+            // but we should log it. For now, we'll proceed as long as the business email sent.
+        }
+
+        console.log('Resend Success. Business:', businessResult.data, 'Client:', clientResult.data);
+        return NextResponse.json({ message: 'Email(s) sent successfully', data: { business: businessResult.data, client: clientResult.data } });
     } catch (err) {
         console.error('Submission Error:', err);
         return NextResponse.json(
