@@ -38,7 +38,7 @@ export default function LeadGenForm() {
     return (
         <section id="contact-form" className="relative py-20 overflow-hidden">
             {/* Background with Gradient */}
-            <div className="absolute inset-0 bg-gradient-to-br from-[#061037] via-[#0A1A4A] to-[#061037]" />
+            <div className="absolute inset-0 bg-gradient-to-br from-background via-primary/80 to-background" />
 
             {/* Decorative Elements */}
             <div className="absolute top-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
@@ -55,10 +55,10 @@ export default function LeadGenForm() {
                             transition={{ duration: 0.6 }}
                         >
                             <span className="text-accent font-bold uppercase tracking-wider text-sm mb-2 block">Powered by Bornman Marlow Inc.</span>
-                            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+                            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
                                 Helping South Africans faced with <span className="text-accent">Legal Problems.</span>
                             </h2>
-                            <p className="text-gray-300 text-lg leading-relaxed mb-8">
+                            <p className="text-muted-foreground text-lg leading-relaxed mb-8">
                                 For most, it is financially impossible to employ the services of a lawyer. Your subscription entitles you to unlimited, professional legal advice.
                             </p>
 
@@ -71,7 +71,7 @@ export default function LeadGenForm() {
                                     'Unlimited Advice',
                                     'Professional Attorneys'
                                 ].map((feature) => (
-                                    <div key={feature} className="flex items-center gap-2 text-gray-300">
+                                    <div key={feature} className="flex items-center gap-2 text-muted-foreground">
                                         <CheckCircle className="w-5 h-5 text-accent" />
                                         <span>{feature}</span>
                                     </div>
@@ -86,11 +86,11 @@ export default function LeadGenForm() {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: 0.2 }}
-                        className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-8 shadow-2xl"
+                        className="bg-foreground/5 backdrop-blur-md border border-border rounded-2xl p-8 shadow-2xl"
                     >
                         <div className="flex items-center gap-3 mb-6">
                             <Shield className="w-8 h-8 text-accent" />
-                            <h3 className="text-2xl font-bold text-white">Get Legal Protection</h3>
+                            <h3 className="text-2xl font-bold text-foreground">Get Legal Protection</h3>
                         </div>
 
                         {status === 'success' ? (
@@ -100,8 +100,8 @@ export default function LeadGenForm() {
                                 className="text-center py-12 space-y-4"
                             >
                                 <CheckCircle className="w-16 h-16 text-accent mx-auto" />
-                                <h4 className="text-2xl font-bold text-white">Message Sent!</h4>
-                                <p className="text-gray-300">An advisor will contact you shortly.</p>
+                                <h4 className="text-2xl font-bold text-foreground">Message Sent!</h4>
+                                <p className="text-muted-foreground">An advisor will contact you shortly.</p>
                                 <button
                                     onClick={() => setStatus('idle')}
                                     className="text-accent font-bold hover:underline"
@@ -111,54 +111,54 @@ export default function LeadGenForm() {
                             </motion.div>
                         ) : (
                             <>
-                                <p className="text-gray-300 text-sm mb-8">
+                                <p className="text-muted-foreground text-sm mb-8">
                                     Fill in your details and an advisor will contact you shortly.
                                 </p>
 
                                 <form onSubmit={handleSubmit} className="space-y-4">
                                     <div className="space-y-1">
-                                        <label className="text-xs font-bold text-gray-400 uppercase">Full Name</label>
+                                        <label className="text-xs font-bold text-muted-foreground uppercase">Full Name</label>
                                         <input
                                             required
                                             type="text"
                                             value={formData.name}
                                             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                            className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors"
+                                            className="w-full bg-background border border-border rounded-lg px-4 py-3 text-foreground focus:outline-none focus:border-accent transition-colors"
                                             placeholder="John Doe"
                                         />
                                     </div>
 
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div className="space-y-1">
-                                            <label className="text-xs font-bold text-gray-400 uppercase">Email</label>
+                                            <label className="text-xs font-bold text-muted-foreground uppercase">Email</label>
                                             <input
                                                 required
                                                 type="email"
                                                 value={formData.email}
                                                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                                className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors"
+                                                className="w-full bg-background border border-border rounded-lg px-4 py-3 text-foreground focus:outline-none focus:border-accent transition-colors"
                                                 placeholder="john@example.com"
                                             />
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="text-xs font-bold text-gray-400 uppercase">Phone</label>
+                                            <label className="text-xs font-bold text-muted-foreground uppercase">Phone</label>
                                             <input
                                                 type="tel"
                                                 value={formData.phone}
                                                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                                                className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors"
+                                                className="w-full bg-background border border-border rounded-lg px-4 py-3 text-foreground focus:outline-none focus:border-accent transition-colors"
                                                 placeholder="082 123 4567"
                                             />
                                         </div>
                                     </div>
 
                                     <div className="space-y-1">
-                                        <label className="text-xs font-bold text-gray-400 uppercase">How can we help?</label>
+                                        <label className="text-xs font-bold text-muted-foreground uppercase">How can we help?</label>
                                         <textarea
                                             required
                                             value={formData.message}
                                             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                            className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors"
+                                            className="w-full bg-background border border-border rounded-lg px-4 py-3 text-foreground focus:outline-none focus:border-accent transition-colors"
                                             rows={3}
                                             placeholder="I need help with..."
                                         />

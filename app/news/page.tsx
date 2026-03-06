@@ -25,7 +25,7 @@ export default function NewsIndexPage() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5, delay: idx * 0.1 }}
-                            className="group relative bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:bg-white/10 transition-colors duration-300 flex flex-col h-full"
+                            className="group relative bg-foreground/5 border border-border rounded-2xl overflow-hidden hover:bg-foreground/10 transition-colors duration-300 flex flex-col h-full"
                         >
                             {/* Image Placeholder (Gradient Fallback) */}
                             <div className="h-48 relative overflow-hidden">
@@ -45,19 +45,19 @@ export default function NewsIndexPage() {
 
                             <div className="p-8 flex flex-col flex-grow">
                                 {/* Meta Data */}
-                                <div className="flex items-center gap-4 text-xs text-gray-400 mb-4">
+                                <div className="flex items-center gap-4 text-xs text-muted-foreground mb-4">
                                     <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> {article.date}</span>
                                     <span className="flex items-center gap-1"><User className="w-3 h-3" /> {article.author}</span>
                                 </div>
 
-                                <h3 className="text-xl font-bold text-white mb-4 line-clamp-2 group-hover:text-accent transition-colors duration-300">
+                                <h3 className="text-xl font-bold text-foreground mb-4 line-clamp-2 group-hover:text-accent transition-colors duration-300">
                                     <Link href={`/news/${article.slug}`}>
                                         <span className="absolute inset-0 z-10" />
                                         {article.title}
                                     </Link>
                                 </h3>
 
-                                <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
+                                <p className="text-muted-foreground text-sm leading-relaxed mb-6 line-clamp-3">
                                     {article.excerpt}
                                 </p>
 

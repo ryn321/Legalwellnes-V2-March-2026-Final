@@ -5,7 +5,7 @@ const Footer = () => {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="bg-primary-light text-white/70 py-12 border-t border-white/5">
+        <footer className="bg-primary-light text-foreground/70 py-12 border-t border-border">
             <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
                 {/* Brand */}
                 <div className="space-y-4">
@@ -25,7 +25,7 @@ const Footer = () => {
 
                 {/* Quick Links */}
                 <div>
-                    <h3 className="text-white font-bold mb-4 uppercase tracking-wider text-sm">Quick Links</h3>
+                    <h3 className="text-foreground font-bold mb-4 uppercase tracking-wider text-sm">Quick Links</h3>
                     <ul className="space-y-2 text-sm">
                         <li><Link href="/" className="hover:text-accent transition-colors">Home</Link></li>
                         <li><Link href="/about" className="hover:text-accent transition-colors">About Us</Link></li>
@@ -38,7 +38,7 @@ const Footer = () => {
 
                 {/* Services */}
                 <div>
-                    <h3 className="text-white font-bold mb-4 uppercase tracking-wider text-sm">Legal Services</h3>
+                    <h3 className="text-foreground font-bold mb-4 uppercase tracking-wider text-sm">Legal Services</h3>
                     <ul className="space-y-2 text-sm">
                         <li><Link href="/services/consumer-matters" className="hover:text-accent transition-colors">Consumer Matters</Link></li>
                         <li><Link href="/services/mva" className="hover:text-accent transition-colors">Motor Vehicle Accidents</Link></li>
@@ -50,7 +50,7 @@ const Footer = () => {
 
                 {/* Contact */}
                 <div>
-                    <h3 className="text-white font-bold mb-4 uppercase tracking-wider text-sm">Contact Us</h3>
+                    <h3 className="text-foreground font-bold mb-4 uppercase tracking-wider text-sm">Contact Us</h3>
                     <address className="not-italic text-sm space-y-2">
                         <p>Block B, 300 Middel & Veale Street</p>
                         <p>Nieuw Muckleneuk</p>
@@ -60,7 +60,7 @@ const Footer = () => {
                     </address>
                 </div>
             </div>
-            <div className="max-w-7xl mx-auto px-6 mt-12 pt-8 border-t border-white/5 text-center text-xs">
+            <div className="max-w-7xl mx-auto px-6 mt-12 pt-8 border-t border-border text-center text-xs">
                 <p>&copy; {currentYear} Legal Wellness. All rights reserved.</p>
             </div>
         </footer>

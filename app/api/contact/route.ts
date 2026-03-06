@@ -17,7 +17,7 @@ export async function POST(req: Request) {
 
         // Send internal notification email
         const businessEmailPromise = resend.emails.send({
-            from: 'Legal Wellness <info@bornmanmarlow.co.za>',
+            from: 'Legal Wellness <info@updates.bornmanmarlow.co.za>',
             to: ['web@bornmanmarlow.co.za'],
             subject: `New Lead: ${name}`,
             replyTo: email,
@@ -26,7 +26,7 @@ export async function POST(req: Request) {
 
         // Send client confirmation email
         const clientEmailPromise = resend.emails.send({
-            from: 'Legal Wellness <info@bornmanmarlow.co.za>',
+            from: 'Legal Wellness <info@updates.bornmanmarlow.co.za>',
             to: [email],
             subject: `Thank You for Contacting Legal Wellness`,
             html: getClientConfirmationEmailHtml(name),

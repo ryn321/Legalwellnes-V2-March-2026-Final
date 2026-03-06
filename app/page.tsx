@@ -104,9 +104,9 @@ export default function HomePage() {
       {/* Services Overview */}
       <section className="container mx-auto px-6">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Our Areas of Expertise</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">Our Areas of Expertise</h2>
           <div className="w-24 h-1 bg-accent mx-auto rounded-full mb-6" />
-          <p className="text-gray-400">
+          <p className="text-muted-foreground">
             Comprehensive legal solutions tailored to your personal and professional needs. We navigate the complexities of the law so you can focus on what matters most.
           </p>
         </div>
@@ -123,9 +123,9 @@ export default function HomePage() {
       </section>
 
       {/* Call to Action Strip */}
-      <section className="bg-primary-light border-y border-white/5 py-20">
+      <section className="bg-primary-light border-y border-border py-20">
         <div className="container mx-auto px-6 text-center">
-          <h2 className="text-3xl font-bold text-white mb-8">Ready to secure your legal future?</h2>
+          <h2 className="text-3xl font-bold text-foreground mb-8">Ready to secure your legal future?</h2>
           <a href="/contact" className="inline-block px-10 py-5 bg-transparent border-2 border-accent text-accent font-bold rounded-full hover:bg-accent hover:text-primary transition-all duration-300 text-lg">
             Get in Touch Today
           </a>

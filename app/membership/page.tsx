@@ -8,7 +8,7 @@ export default function MembershipPage() {
     const plans = [
         {
             title: 'Legal Wellness Membership',
-            price: 'R89',
+            price: 'R129',
             period: 'pm',
             description: 'Comprehensive legal protection for you and your immediate family.',
             features: [
@@ -28,14 +28,14 @@ export default function MembershipPage() {
         <div className="pb-20">
             <PageHero
                 title="Affordable Legal Protection"
-                subtitle="Professional legal advice from only R89 p/m. No hidden fees, just peace of mind."
+                subtitle="Professional legal advice from only R129 p/m. No hidden fees, just peace of mind."
                 backgroundImage="/assets/hero-contact.png"
             />
 
             <section className="container mx-auto px-6 py-20">
                 <div className="text-center mb-16">
-                    <h2 className="text-3xl font-bold text-white mb-4">Comprehensive Legal Cover</h2>
-                    <p className="text-gray-400 max-w-2xl mx-auto">
+                    <h2 className="text-3xl font-bold text-foreground mb-4">Comprehensive Legal Cover</h2>
+                    <p className="text-muted-foreground max-w-2xl mx-auto">
                         With the attorneys of Legal Wellness fighting in your corner, your rights are protected.
                     </p>
                 </div>

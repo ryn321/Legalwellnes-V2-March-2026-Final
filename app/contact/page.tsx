@@ -52,51 +52,51 @@ export default function ContactPage() {
                     {/* Contact Info */}
                     <div className="space-y-12">
                         <div className="space-y-6">
-                            <h2 className="text-3xl font-bold text-white">Contact Information</h2>
-                            <p className="text-gray-400 leading-relaxed">
+                            <h2 className="text-3xl font-bold text-foreground">Contact Information</h2>
+                            <p className="text-muted-foreground leading-relaxed">
                                 Our dedicated team is ready to assist you. Whether you have a specific legal question or need to schedule a consultation, we look forward to hearing from you.
                             </p>
                         </div>
 
                         <div className="space-y-6">
                             <div className="flex items-start gap-4">
-                                <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-accent shrink-0">
+                                <div className="w-12 h-12 rounded-full bg-foreground/5 flex items-center justify-center text-accent shrink-0">
                                     <MapPin className="w-6 h-6" />
                                 </div>
                                 <div>
-                                    <h3 className="text-lg font-bold text-white">Visit Us</h3>
-                                    <p className="text-gray-400">Block B, 300 Middel & Veale Street</p>
-                                    <p className="text-gray-400">Nieuw Muckleneuk</p>
-                                    <p className="text-gray-400">Pretoria, 0181</p>
+                                    <h3 className="text-lg font-bold text-foreground">Visit Us</h3>
+                                    <p className="text-muted-foreground">Block B, 300 Middel & Veale Street</p>
+                                    <p className="text-muted-foreground">Nieuw Muckleneuk</p>
+                                    <p className="text-muted-foreground">Pretoria, 0181</p>
                                 </div>
                             </div>
 
                             <div className="flex items-start gap-4">
-                                <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-accent shrink-0">
+                                <div className="w-12 h-12 rounded-full bg-foreground/5 flex items-center justify-center text-accent shrink-0">
                                     <Phone className="w-6 h-6" />
                                 </div>
                                 <div>
-                                    <h3 className="text-lg font-bold text-white">Call Us</h3>
-                                    <p className="text-gray-400">012 054 5285</p>
-                                    <p className="text-sm text-gray-500">Mon - Fri, 8am - 5pm</p>
+                                    <h3 className="text-lg font-bold text-foreground">Call Us</h3>
+                                    <p className="text-muted-foreground">012 054 5285</p>
+                                    <p className="text-sm text-muted-foreground">Mon - Fri, 8am - 5pm</p>
                                 </div>
                             </div>
 
                             <div className="flex items-start gap-4">
-                                <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-accent shrink-0">
+                                <div className="w-12 h-12 rounded-full bg-foreground/5 flex items-center justify-center text-accent shrink-0">
                                     <Mail className="w-6 h-6" />
                                 </div>
                                 <div>
-                                    <h3 className="text-lg font-bold text-white">Email Us</h3>
-                                    <p className="text-gray-400">client@legalwellness.co.za</p>
-                                    <p className="text-sm text-gray-500">We respond within 24 hours.</p>
+                                    <h3 className="text-lg font-bold text-foreground">Email Us</h3>
+                                    <p className="text-muted-foreground">client@legalwellness.co.za</p>
+                                    <p className="text-sm text-muted-foreground">We respond within 24 hours.</p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     {/* Contact Form */}
-                    <div className="bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur-sm">
+                    <div className="bg-foreground/5 border border-border rounded-2xl p-8 backdrop-blur-sm">
                         {status === 'success' ? (
                             <motion.div
                                 initial={{ opacity: 0, scale: 0.9 }}
@@ -104,8 +104,8 @@ export default function ContactPage() {
                                 className="text-center py-12 space-y-4"
                             >
                                 <CheckCircle className="w-16 h-16 text-accent mx-auto" />
-                                <h4 className="text-2xl font-bold text-white">Message Sent!</h4>
-                                <p className="text-gray-300">We will respond to your inquiry within 24 hours.</p>
+                                <h4 className="text-2xl font-bold text-foreground">Message Sent!</h4>
+                                <p className="text-muted-foreground">We will respond to your inquiry within 24 hours.</p>
                                 <button
                                     onClick={() => setStatus('idle')}
                                     className="text-accent font-bold hover:underline"
@@ -117,38 +117,38 @@ export default function ContactPage() {
                             <form onSubmit={handleSubmit} className="space-y-6">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div className="space-y-2">
-                                        <label htmlFor="name" className="text-sm font-bold text-gray-300 uppercase tracking-wide">Name</label>
+                                        <label htmlFor="name" className="text-sm font-bold text-muted-foreground uppercase tracking-wide">Name</label>
                                         <input
                                             required
                                             type="text"
                                             id="name"
                                             value={formData.name}
                                             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                            className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors"
+                                            className="w-full bg-background border border-border rounded-lg px-4 py-3 text-foreground focus:outline-none focus:border-accent transition-colors"
                                             placeholder="John Doe"
                                         />
                                     </div>
                                     <div className="space-y-2">
-                                        <label htmlFor="email" className="text-sm font-bold text-gray-300 uppercase tracking-wide">Email</label>
+                                        <label htmlFor="email" className="text-sm font-bold text-muted-foreground uppercase tracking-wide">Email</label>
                                         <input
                                             required
                                             type="email"
                                             id="email"
                                             value={formData.email}
                                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                            className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors"
+                                            className="w-full bg-background border border-border rounded-lg px-4 py-3 text-foreground focus:outline-none focus:border-accent transition-colors"
                                             placeholder="john@example.com"
                                         />
                                     </div>
                                 </div>
 
                                 <div className="space-y-2">
-                                    <label htmlFor="subject" className="text-sm font-bold text-gray-300 uppercase tracking-wide">Subject</label>
+                                    <label htmlFor="subject" className="text-sm font-bold text-muted-foreground uppercase tracking-wide">Subject</label>
                                     <select
                                         id="subject"
                                         value={formData.subject}
                                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                                        className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors"
+                                        className="w-full bg-background border border-border rounded-lg px-4 py-3 text-foreground focus:outline-none focus:border-accent transition-colors"
                                     >
                                         <option value="general">General Inquiry</option>
                                         <option value="consultation">Request Consultation</option>
@@ -158,14 +158,14 @@ export default function ContactPage() {
                                 </div>
 
                                 <div className="space-y-2">
-                                    <label htmlFor="message" className="text-sm font-bold text-gray-300 uppercase tracking-wide">Message</label>
+                                    <label htmlFor="message" className="text-sm font-bold text-muted-foreground uppercase tracking-wide">Message</label>
                                     <textarea
                                         required
                                         id="message"
                                         rows={5}
                                         value={formData.message}
                                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                        className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors"
+                                        className="w-full bg-background border border-border rounded-lg px-4 py-3 text-foreground focus:outline-none focus:border-accent transition-colors"
                                         placeholder="How can we help you?"
                                     />
                                 </div>

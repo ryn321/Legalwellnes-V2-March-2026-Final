@@ -1,15 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --background: #061037;
+  /* Light Mode */
+  --background: #ffffff;
+  --foreground: #111827;
+
+  --primary: #ffffff;
+  --primary-light: #f3f4f6;
+  --accent: #D4AF37;
+  /* Electric Gold */
+  --accent-hover: #B5952F;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+}
+
+.dark {
   /* Stitch Navy */
+  --background: #061037;
   --foreground: #ffffff;
 
   --primary: #061037;
   --primary-light: #18255A;
   --accent: #D4AF37;
-  /* Electric Gold */
   --accent-hover: #B5952F;
+  --muted: #9ca3af;
+  --border: rgba(255, 255, 255, 0.1);
 }
 
 @theme inline {
@@ -20,6 +35,8 @@
   --color-primary-light: var(--primary-light);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);

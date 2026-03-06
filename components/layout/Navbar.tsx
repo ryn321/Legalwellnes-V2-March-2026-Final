@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -21,7 +22,7 @@ const Navbar = () => {
     const toggleMenu = () => setIsOpen(!isOpen);
 
     return (
-        <nav className="fixed top-0 left-0 right-0 z-50 bg-primary/80 backdrop-blur-md border-b border-white/10">
+        <nav className="fixed top-0 left-0 right-0 z-50 bg-primary/80 backdrop-blur-md border-b border-border">
             <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
                 {/* Logo */}
                 <Link href="/" className="flex items-center group z-50">
@@ -41,7 +42,7 @@ const Navbar = () => {
                         <Link
                             key={link.name}
                             href={link.href}
-                            className="text-white/80 hover:text-accent font-medium transition-colors text-sm uppercase tracking-wider relative group"
+                            className="text-foreground/80 hover:text-accent font-medium transition-colors text-sm uppercase tracking-wider relative group"
                         >
                             {link.name}
                             <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all group-hover:w-full" />
@@ -53,13 +54,15 @@ const Navbar = () => {
                     >
                         Get in Touch
                     </Link>
+                    <ThemeToggle />
                 </div>
 
                 {/* Mobile Toggle Button */}
-                <div className="md:hidden z-50">
+                <div className="md:hidden z-50 flex items-center gap-4">
+                    <ThemeToggle />
                     <button
                         onClick={toggleMenu}
-                        className="p-2 text-white hover:text-accent transition-colors"
+                        className="p-2 text-foreground hover:text-accent transition-colors"
                         aria-label="Toggle Menu"
                     >
                         {isOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
@@ -88,7 +91,7 @@ const Navbar = () => {
                                     <Link
                                         href={link.href}
                                         onClick={() => setIsOpen(false)}
-                                        className="text-2xl font-bold text-white hover:text-accent transition-colors uppercase tracking-widest py-2 px-4 block"
+                                        className="text-2xl font-bold text-foreground hover:text-accent transition-colors uppercase tracking-widest py-2 px-4 block"
                                     >
                                         {link.name}
                                     </Link>
